@@ -773,7 +773,7 @@ class TestParseVault:
     def test_content_and_body_split_correctly(self, tmp_path):
         """content (full) and body (without frontmatter) are split."""
         md_content = "---\ntitle: Test\n---\nBody content"
-        (tmp_path / "note.md").write_text(md_content)
+        (tmp_path / "note.md").write_text(md_content, encoding="utf-8", newline="\n")
 
         notes = vtp.parse_vault(tmp_path, set())
         note = notes[0]

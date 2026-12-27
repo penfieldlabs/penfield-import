@@ -1,6 +1,7 @@
 import hashlib
 import json
 import stat
+import sys
 from urllib.parse import parse_qs, urlsplit
 from unittest.mock import Mock
 import zipfile
@@ -77,7 +78,8 @@ def test_verifies_all_sections_by_id_with_private_output(restore, monkeypatch):
     assert len(rows) == 6
     assert {row["outcome"] for row in rows} == {"matched", "protected_exclusion"}
     assert "private text" not in output.read_text()
-    assert stat.S_IMODE(output.stat().st_mode) == 0o600
+    if sys.platform != "win32":
+        assert stat.S_IMODE(output.stat().st_mode) == 0o600
     client._verify_document_bytes.assert_called_once_with("/documents/D", b"document bytes")
     assert client.method_calls[0][0] == "destination_identity"
     original = output.read_bytes()

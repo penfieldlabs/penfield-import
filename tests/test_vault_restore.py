@@ -113,7 +113,7 @@ def test_incremental_unicode_and_document_only(monkeypatch, vault, destination):
     git("add", "base.md")
     git("commit", "-m", "base")
     assert run(monkeypatch, vault) == 0
-    (vault / "café.md").write_text("café")
+    (vault / "café.md").write_text("café", encoding="utf-8")
     git("add", "café.md")
     git("commit", "-m", "note")
     assert run(monkeypatch, vault) == 0
@@ -217,8 +217,8 @@ def test_equivalent_unicode_links_share_literal_receipts_on_full_resume_and_incr
     folder = vault / "cafe\u0301"
     folder.mkdir()
     target = folder / "the\u0301.md"
-    target.write_text("target")
-    (vault / "source.md").write_text("[[thé]] [[café/thé.md#topic]] [[the\u0301]]")
+    target.write_text("target", encoding="utf-8")
+    (vault / "source.md").write_text("[[thé]] [[café/thé.md#topic]] [[the\u0301]]", encoding="utf-8")
     git("add", ".")
     git("commit", "-m", "initial notes")
     destination.create_relationships_bulk.side_effect = [importer.APIError(422, "rejected", "/relationships"), None]
@@ -232,7 +232,7 @@ def test_equivalent_unicode_links_share_literal_receipts_on_full_resume_and_incr
     assert [len(c.args[0]) for c in destination.create_relationships_bulk.call_args_list] == [1, 1]
     destination.create_relationships_bulk.side_effect = None
     added = "ele\u0301ve.md"
-    (vault / added).write_text("[[café/thé]]")
+    (vault / added).write_text("[[café/thé]]", encoding="utf-8")
     git("add", added)
     git("commit", "-m", "new link to existing target")
     assert run(monkeypatch, vault, *options) == 0
@@ -246,12 +246,12 @@ def test_equivalent_unicode_links_share_literal_receipts_on_full_resume_and_incr
 def test_canonically_equivalent_stems_are_ambiguous_until_qualified(monkeypatch, vault, destination):
     for folder, spelling in [("a", "the\u0301"), ("b", "thé")]:
         (vault / folder).mkdir()
-        (vault / folder / (spelling + ".md")).write_text(folder)
+        (vault / folder / (spelling + ".md")).write_text(folder, encoding="utf-8")
     source = vault / "source.md"
-    source.write_text("[[thé]]")
+    source.write_text("[[thé]]", encoding="utf-8")
     assert run(monkeypatch, vault, "--relationships", "inline") == 1
     destination.create_memory.assert_not_called()
-    source.write_text("[[a/thé]]")
+    source.write_text("[[a/thé]]", encoding="utf-8")
     assert run(monkeypatch, vault, "--relationships", "inline") == 0
     state = importer.Checkpoint.load(vault / importer.CHECKPOINT_FILENAME)
     literal = next(key for key in state.memories if key.startswith("a/"))

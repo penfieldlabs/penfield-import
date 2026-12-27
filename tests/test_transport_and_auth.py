@@ -1,5 +1,6 @@
 """Destination binding, durable credential storage and readback at the API boundary."""
 from datetime import datetime, timedelta, timezone
+import sys
 from unittest.mock import Mock
 from urllib.error import HTTPError
 from urllib.request import Request
@@ -90,7 +91,8 @@ def test_cache_fresh_login_and_stale_refresh(tmp_path, monkeypatch):
     assert "refresh_token" not in auth._load_tokens("server")
     with pytest.raises(auth.AuthError):
         auth._save_tokens("server", {"access_token": "late"}, expected=first)
-    assert auth._TOKEN_CACHE_FILE.stat().st_mode & 0o777 == 0o600
+    if sys.platform != "win32":
+        assert auth._TOKEN_CACHE_FILE.stat().st_mode & 0o777 == 0o600
     second = auth._load_tokens("server")
     assert auth.clear_tokens("server")
     with pytest.raises(auth.AuthError):
