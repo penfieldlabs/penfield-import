@@ -1,12 +1,19 @@
 # Penfield Import
 
-Penfield Import restores portal export ZIPs and imports Markdown or text vaults into a Penfield account. Portal ZIPs contain memories, relationships, contexts, artifacts and documents. The archive version comes from `schema_version` in `manifest.json`. This importer release is **2.0.1** and accepts the **1.x** archive format, including `1.0.0`. [Penfield](https://www.penfield.app/)
+Penfield Import restores portal export ZIPs and imports Markdown or text vaults into a Penfield account. Portal ZIPs contain memories, relationships, contexts, artifacts and documents. The archive version comes from `schema_version` in `manifest.json`. This importer release is **2.0.2** and accepts the **1.x** archive format, including `1.0.0`. [Penfield](https://www.penfield.app/)
 
 For changes since 2.0.0 and instructions for resuming an older restore, see the [changelog](CHANGELOG.md) and [release notes](RELEASE_NOTES.md).
 
 ## Installation
 
-From the repository root or unpacked source distribution, create and activate a virtual environment. These commands use a POSIX shell.
+Install from PyPI in a virtual environment:
+
+```bash
+pip install penfield-import
+penfield-import --version
+```
+
+Or install from the repository root or unpacked source distribution in a virtual environment (POSIX shell):
 
 ```bash
 python3 -m venv .venv
@@ -15,7 +22,7 @@ python -m pip install .
 penfield-import --version
 ```
 
-On Windows PowerShell, activate the environment with `.venv\Scripts\Activate.ps1`. To install a supplied wheel, use `python -m pip install /path/to/penfield_import-2.0.1-py3-none-any.whl` in the activated environment. The wheel provides the importer CLI. The independent verifier and dev reset scripts are in the checkout and source distribution.
+On Windows PowerShell, activate the environment with `.venv\Scripts\Activate.ps1`. To install a supplied wheel, use `python -m pip install /path/to/penfield_import-2.0.2-py3-none-any.whl` in the activated environment. The wheel provides the importer CLI. The independent verifier and dev reset scripts are in the checkout and source distribution.
 
 ## Quick start
 
